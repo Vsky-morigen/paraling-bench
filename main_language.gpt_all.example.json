@@ -1,0 +1,91 @@
+{
+  "model_id": "gpt-audio-1.5",
+  "commands": {
+    "reading": [
+      "python",
+      "-m",
+      "speech_bench.gpt_tasks",
+      "--model",
+      "gpt-audio-1.5",
+      "--reading-run",
+      "runs/gpt_reading_all01"
+    ],
+    "tools": [
+      "python",
+      "-m",
+      "speech_bench.gpt_tasks",
+      "--model",
+      "gpt-audio-1.5",
+      "--reading-run",
+      "runs/gpt_reading_all01"
+    ],
+    "qa": [
+      "python",
+      "-m",
+      "speech_bench.gpt_tasks",
+      "--model",
+      "gpt-audio-1.5",
+      "--reading-run",
+      "runs/gpt_reading_all01"
+    ]
+  },
+  "input_audio_dir": "data/main_language/input_audio",
+  "parameters": {},
+  "timeout_s": 200,
+  "simulation": false,
+  "transcribers": {
+    "primary": {
+      "model": "gpt-audio-1.5",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "primary"
+      ]
+    },
+    "gpt": {
+      "model": "gpt-audio-1.5",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "gpt"
+      ]
+    },
+    "para": {
+      "model": "paraformer-zh",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "para"
+      ]
+    },
+    "arbitrator": {
+      "model": "gpt-audio-1.5",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "arbitrator"
+      ]
+    },
+    "sense": {
+      "model": "iic/SenseVoiceSmall",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "sense"
+      ]
+    }
+  },
+  "transcription_cache": "runs/transcription_cache",
+  "spoken_primary": "sense",
+  "spoken_arbitration": false
+}

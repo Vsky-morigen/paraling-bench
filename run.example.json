@@ -7,12 +7,12 @@
     "align": "mandarin_mfa",
     "acoustic": "填写模型版本或版本标识",
     "events": "填写模型版本或版本标识",
-    "audio_judge": "gemini-3.5-flash-lite",
+    "audio_judge": "gpt-audio-1.5",
     "arbitration": "gpt-audio-1.5",
     "generate": "YOUR_MODEL_VERSION"
   },
   "providers": {
-    "audio_judge": "Google",
+    "audio_judge": "OpenAI",
     "arbitration": "OpenAI"
   },
   "timeout_s": 600,

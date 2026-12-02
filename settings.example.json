@@ -645,9 +645,10 @@
     }
   },
   "audio_judge": {
-    "base_url": "https://generativelanguage.googleapis.com/v1beta",
-    "model": "gemini-3.5-flash-lite",
-    "api_key_env": "GEMINI_API_KEY",
+    "provider": "openai_compatible",
+    "model": "gpt-audio-1.5",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
     "timeout_s": 180
   },
   "arbitration": {

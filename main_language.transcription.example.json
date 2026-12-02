@@ -1,0 +1,39 @@
+{
+  "primary": {
+    "provider": "gpt",
+    "model": "gpt-audio-1.5",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "timeout_s": 180,
+    "purpose": "independent_transcription"
+  },
+  "gpt": {
+    "provider": "gpt",
+    "model": "gpt-audio-1.5",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "timeout_s": 180
+  },
+  "para": {
+    "provider": "paraformer",
+    "model": "paraformer-zh",
+    "device": "cpu",
+    "model_path": "D:/bench_models/paraformer-zh"
+  },
+  "arbitrator": {
+    "provider": "gpt",
+    "model": "gpt-audio-1.5",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "timeout_s": 180,
+    "purpose": "arbitration"
+  },
+  "sense": {
+    "provider": "sensevoice",
+    "model": "iic/SenseVoiceSmall",
+    "model_path": "D:/bench_models/SenseVoiceSmall",
+    "device": "cpu",
+    "language": "zh",
+    "use_itn": false
+  }
+}

@@ -1,4 +1,8 @@
-# Paraling Bench
+# Speech Benchmark
+
+主语言 GPT 全量配置为 `main_language.gpt_all.example.json`，覆盖读法98／工具30／问答99题。先制作工具和问答的输入音频，再全量运行；现有读法输出可验证后复用。两步命令见 [MAIN_LANGUAGE.md](MAIN_LANGUAGE.md)。
+
+统一工程包含主语言、副语言理解（尚未实现）、副语言表达。主语言227题的准备、模型接入、双路独立转写与按需仲裁、离线评分见 [MAIN_LANGUAGE.md](MAIN_LANGUAGE.md)。统一入口为 `python -m speech_bench.cli`；原副语言表达入口继续可用，以下保留其使用说明。
 
 50 题中文副语言表达评测。需要 Python 3.10+。以下命令均在仓库根目录执行。
 
@@ -24,7 +28,6 @@ conda run -n paraling-mfa mfa model download acoustic mandarin_mfa
 
 ```cmd
 set "OPENAI_API_KEY=你的 OpenAI API 密钥"
-set "GEMINI_API_KEY=你的 Gemini API 密钥"
 ```
 
 | `settings.example.json` 配置 | 用途 |
@@ -32,8 +35,10 @@ set "GEMINI_API_KEY=你的 Gemini API 密钥"
 | `asr` | OpenAI 音频转写 |
 | `judge` | OpenAI 文本裁判 |
 | `jev.url` | DuplexJev 服务根地址，程序追加 `/v1/decide`。服务需要 Bearer Token 时，在 `jev.api_key_env` 填入对应的环境变量名。 |
-| `audio_judge` | Gemini 音频判断（`gemini-3.5-flash-lite`）。按题型提供一路证据，也可在只有一路有效证据时补判。 |
+| `audio_judge` | GPT 音频判断（`gpt-audio-1.5`）。按题型提供一路证据，也可在只有一路有效证据时补判。 |
 | `arbitration` | OpenAI 音频仲裁（`gpt-audio-1.5`）。两路有效证据冲突、两路均为未知，或原始两路已包含音频裁判且一路未知时独立听判。格式异常时最多尝试三次，无法可靠对应的检查项保留为未知。 |
+
+2026-11-20 临时改为仅需 OpenAI 密钥：原 Gemini 音频证据也使用 GPT。音频证据与仲裁为同一模型的不同调用，不能声称是两个独立模型。旧 Gemini 适配仍保留兼容；历史结果不覆盖，比较时需标明模型配置。主语言环境状态及当前裁判配置见 [ENVIRONMENT.md](ENVIRONMENT.md)。
 
 填写 `run.example.json` 的 `model_id` 和 `versions`，记录被测模型和各评测服务的实际版本。音频判断和最终仲裁使用不同模型。可在运行配置的 providers 中填写 generate、audio_judge 和 arbitration 的实际厂商，manifest.json 会列出已声明的同厂商角色。正式比较多个参评模型时应统一裁判配置。评测会向配置中的外部服务发送音频或转写。
 

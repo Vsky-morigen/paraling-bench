@@ -8,11 +8,12 @@ requires-python = ">=3.10"
 dependencies = ["openpyxl>=3.1,<4"]
 [project.scripts]
 paraling-bench = "paraling_bench.cli:main"
+speech-bench = "speech_bench.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [project.optional-dependencies]
 asr = ["faster-whisper>=1.1,<2"]
-funasr = ["funasr>=1.2,<2", "torch>=2.4", "torchaudio>=2.4"]
+funasr = ["funasr>=1.2,<2", "modelscope>=1.20,<2", "torch>=2.4", "torchaudio>=2.4"]
 
 analysis = ["whisperx>=3.3,<4", "librosa>=0.10,<1", "transformers>=4.48,<5", "torch>=2.4", "torchaudio>=2.4"]

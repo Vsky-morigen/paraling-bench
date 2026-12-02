@@ -97,6 +97,8 @@ class FallbackTests(unittest.TestCase):
                 a = execute("audio_judge", {"api_key_env": "TEST_GEMINI_KEY", "model": "gemini"}, request)
                 b = execute("arbitration", {"provider": "openai_compatible", "model": "gpt-audio-1.5",
                                             "base_url": "https://example.invalid/v1"}, request)
+                c = execute("audio_judge", {"provider": "openai_compatible", "model": "gpt-audio-1.5",
+                                            "base_url": "https://example.invalid/v1"}, request)
             gemini_prompt = json.loads(gemini.call_args.args[0].data)["contents"][0]["parts"][0]["text"]
             gpt_parts = gpt.call_args.args[1]["messages"][0]["content"]
             self.assertEqual(gpt_parts[0]["text"], gemini_prompt)
@@ -104,4 +106,6 @@ class FallbackTests(unittest.TestCase):
             self.assertNotIn('"mapping"', gemini_prompt)
             self.assertNotIn("Q42.count", gemini_prompt)
             self.assertEqual(a["check_results"], b["check_results"])
+            self.assertEqual(c["check_results"], b["check_results"])
+            self.assertEqual(gpt.call_count,2)
             self.assertEqual(a["check_results"][0]["verdict"], "pass")

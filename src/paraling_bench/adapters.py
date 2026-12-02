@@ -217,7 +217,7 @@ def audio_judge(settings: dict, request: dict, *, arbitration: bool = False) -> 
         content["previous_response_error"] = request["validation_error"]
     prompt = instruction + json.dumps(content, ensure_ascii=False)
     audio = base64.b64encode(Path(request["audio_path"]).read_bytes()).decode()
-    if arbitration:
+    if arbitration or settings.get("provider") == "openai_compatible":
         if settings.get("provider") != "openai_compatible":
             raise ValueError("arbitration requires a separate OpenAI audio configuration")
         body = {"model": settings["model"], "modalities": ["text"], "store": False,

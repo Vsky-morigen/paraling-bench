@@ -1,0 +1,76 @@
+{
+  "model_id": "填写被测模型及实际版本",
+  "commands": {
+    "reading": [
+      "python",
+      "my_main_language_adapter.py"
+    ],
+    "tools": [
+      "python",
+      "my_main_language_adapter.py"
+    ],
+    "qa": [
+      "python",
+      "my_main_language_adapter.py"
+    ]
+  },
+  "input_audio_dir": "data/main_language/input_audio",
+  "parameters": {},
+  "timeout_s": 180,
+  "simulation": false,
+  "transcribers": {
+    "primary": {
+      "model": "gpt-audio-1.5",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "primary"
+      ]
+    },
+    "gpt": {
+      "model": "gpt-audio-1.5",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "gpt"
+      ]
+    },
+    "para": {
+      "model": "paraformer-zh",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "para"
+      ]
+    },
+    "arbitrator": {
+      "model": "gpt-audio-1.5",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "arbitrator"
+      ]
+    },
+    "sense": {
+      "model": "iic/SenseVoiceSmall",
+      "command": [
+        "python",
+        "-m",
+        "speech_bench.transcription_adapters",
+        "main_language.transcription.example.json",
+        "sense"
+      ]
+    }
+  },
+  "transcription_cache": "runs/transcription_cache",
+  "spoken_primary": "sense",
+  "spoken_arbitration": false
+}

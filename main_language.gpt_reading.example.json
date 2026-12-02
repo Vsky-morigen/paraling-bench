@@ -1,0 +1,9 @@
+{
+  "model_id": "gpt-audio-1.5",
+  "commands": {
+    "reading": ["python", "-m", "speech_bench.gpt_generation", "--model", "gpt-audio-1.5", "--voice", "alloy"]
+  },
+  "parameters": {},
+  "timeout_s": 200,
+  "simulation": false
+}
