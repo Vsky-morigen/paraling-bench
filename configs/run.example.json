@@ -21,63 +21,63 @@
     "-m",
     "paraling_bench.adapters",
     "generate",
-    "settings.example.json"
+    "configs/settings.example.json"
   ],
   "asr": [
     "python",
     "-m",
     "paraling_bench.adapters",
     "asr",
-    "settings.example.json"
+    "configs/settings.example.json"
   ],
   "jev": [
     "python",
     "-m",
     "paraling_bench.adapters",
     "jev",
-    "settings.example.json"
+    "configs/settings.example.json"
   ],
   "judge": [
     "python",
     "-m",
     "paraling_bench.adapters",
     "judge",
-    "settings.example.json"
+    "configs/settings.example.json"
   ],
   "align": [
     "python",
     "-m",
     "paraling_bench.adapters",
     "align",
-    "settings.example.json"
+    "configs/settings.example.json"
   ],
   "acoustic": [
     "python",
     "-m",
     "paraling_bench.adapters",
     "acoustic",
-    "settings.example.json"
+    "configs/settings.example.json"
   ],
   "events": [
     "python",
     "-m",
     "paraling_bench.adapters",
     "events",
-    "settings.example.json"
+    "configs/settings.example.json"
   ],
   "audio_judge": [
     "python",
     "-m",
     "paraling_bench.adapters",
     "audio_judge",
-    "settings.example.json"
+    "configs/settings.example.json"
   ],
   "arbitration": [
     "python",
     "-m",
     "paraling_bench.adapters",
     "arbitration",
-    "settings.example.json"
+    "configs/settings.example.json"
   ],
   "audio_validation": {
     "silence_rms_max": null

@@ -40,7 +40,7 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "primary"
       ]
     },
@@ -50,7 +50,7 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "gpt"
       ]
     },
@@ -60,7 +60,7 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "para"
       ]
     },
@@ -70,7 +70,7 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "arbitrator"
       ]
     },
@@ -80,15 +80,12 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "sense"
       ]
     }
   },
   "transcription_cache": "runs/transcription_cache",
   "spoken_primary": "sense",
-  "spoken_arbitration": false,
-  "enabled_reading_modes": [
-    "spoken"
-  ]
+  "spoken_arbitration": false
 }

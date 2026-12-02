@@ -19,7 +19,7 @@ goto :failed
 
 :audio_ready
 echo Question audio is complete. Starting all 227 main-language samples...
-".venv\Scripts\python.exe" -m speech_bench.cli main-language evaluate --dataset data/main_language/questions.json --config main_language.gpt_all.example.json --output "%ALL_RUN%"
+".venv\Scripts\python.exe" -m speech_bench.cli main-language evaluate --dataset data/main_language/questions.json --config configs/main_language.gpt_all.example.json --output "%ALL_RUN%"
 if errorlevel 1 goto :failed
 if not exist "%ALL_RUN%\judging\scores\summary.json" goto :failed
 echo Evaluation finished. Inspect coverage and errors in the result.

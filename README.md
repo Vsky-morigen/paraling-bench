@@ -1,8 +1,35 @@
 # Speech Benchmark
 
-主语言 GPT 全量配置为 `main_language.gpt_all.example.json`，覆盖读法98／工具30／问答99题。先制作工具和问答的输入音频，再全量运行；现有读法输出可验证后复用。两步命令见 [MAIN_LANGUAGE.md](MAIN_LANGUAGE.md)。
+## 目录与常用入口
 
-统一工程包含主语言、副语言理解（尚未实现）、副语言表达。主语言227题的准备、模型接入、双路独立转写与按需仲裁、离线评分见 [MAIN_LANGUAGE.md](MAIN_LANGUAGE.md)。统一入口为 `python -m speech_bench.cli`；原副语言表达入口继续可用，以下保留其使用说明。
+主语言与副语言表达共用本工程；副语言理解尚未实现，各模块分别报告分数。
+
+| 位置 | 内容 |
+| --- | --- |
+| `src/`、`tests/` | 正式代码与离线测试 |
+| `configs/` | 配置示例；全部命令从工程根目录运行 |
+| `docs/MAIN_LANGUAGE.md` | 主语言数据准备、生成与评分说明 |
+| `docs/LOCAL_ASR.md` | 本地双ASR说明 |
+| `docs/ENVIRONMENT.md` | 环境配置说明 |
+| `data/` | 题库；主语言本地数据因许可待核未上传 |
+| `runs/`、`generated_audio/`、`calibration_data/` | 本地实验产物，保留原路径，不上传 |
+| `archive/` | 本地历史备份、旧Excel及模型清单，不上传 |
+
+主语言全量：根目录运行 `run_main_language_all.cmd`，使用 `configs/main_language.gpt_all.example.json`。本地字符串双ASR使用 `configs/main_language.local_asr.example.json`。
+
+副语言表达：使用 `configs/run.example.json` 与 `configs/settings.example.json`。配置内相对路径以工程根目录为基准。
+
+旧命令迁移：原来的根目录配置名统一加 `configs/` 前缀；原专项文档移入 `docs/`。原CMD入口保持不变。历史运行结果未改写；旧运行续跑应使用运行时保存的原配置，不直接套用改过路径的新示例。
+
+离线检查：`python -m unittest discover -s tests -q`。不调用付费API。
+
+---
+
+# Speech Benchmark
+
+主语言 GPT 全量配置为 `configs/main_language.gpt_all.example.json`，覆盖读法98／工具30／问答99题。先制作工具和问答的输入音频，再全量运行；现有读法输出可验证后复用。两步命令见 [docs/MAIN_LANGUAGE.md](docs/MAIN_LANGUAGE.md)。
+
+统一工程包含主语言、副语言理解（尚未实现）、副语言表达。主语言227题的准备、模型接入、双路独立转写与按需仲裁、离线评分见 [docs/MAIN_LANGUAGE.md](docs/MAIN_LANGUAGE.md)。统一入口为 `python -m speech_bench.cli`；原副语言表达入口继续可用，以下保留其使用说明。
 
 50 题中文副语言表达评测。需要 Python 3.10+。以下命令均在仓库根目录执行。
 
@@ -20,7 +47,7 @@ conda run -n paraling-mfa mfa model download dictionary mandarin_china_mfa
 conda run -n paraling-mfa mfa model download acoustic mandarin_mfa
 ```
 
-如果 MFA 已装在其他环境，调整 `settings.example.json` 的 `align.command`。AST 声音事件检测器默认用 CPU，首次使用会下载模型权重。
+如果 MFA 已装在其他环境，调整 `configs/settings.example.json` 的 `align.command`。AST 声音事件检测器默认用 CPU，首次使用会下载模型权重。
 
 ## 配置评测服务
 
@@ -30,7 +57,7 @@ conda run -n paraling-mfa mfa model download acoustic mandarin_mfa
 set "OPENAI_API_KEY=你的 OpenAI API 密钥"
 ```
 
-| `settings.example.json` 配置 | 用途 |
+| `configs/settings.example.json` 配置 | 用途 |
 | --- | --- |
 | `asr` | OpenAI 音频转写 |
 | `judge` | OpenAI 文本裁判 |
@@ -38,15 +65,15 @@ set "OPENAI_API_KEY=你的 OpenAI API 密钥"
 | `audio_judge` | GPT 音频判断（`gpt-audio-1.5`）。按题型提供一路证据，也可在只有一路有效证据时补判。 |
 | `arbitration` | OpenAI 音频仲裁（`gpt-audio-1.5`）。两路有效证据冲突、两路均为未知，或原始两路已包含音频裁判且一路未知时独立听判。格式异常时最多尝试三次，无法可靠对应的检查项保留为未知。 |
 
-2026-11-20 临时改为仅需 OpenAI 密钥：原 Gemini 音频证据也使用 GPT。音频证据与仲裁为同一模型的不同调用，不能声称是两个独立模型。旧 Gemini 适配仍保留兼容；历史结果不覆盖，比较时需标明模型配置。主语言环境状态及当前裁判配置见 [ENVIRONMENT.md](ENVIRONMENT.md)。
+2026-11-20 临时改为仅需 OpenAI 密钥：原 Gemini 音频证据也使用 GPT。音频证据与仲裁为同一模型的不同调用，不能声称是两个独立模型。旧 Gemini 适配仍保留兼容；历史结果不覆盖，比较时需标明模型配置。主语言环境状态及当前裁判配置见 [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)。
 
-填写 `run.example.json` 的 `model_id` 和 `versions`，记录被测模型和各评测服务的实际版本。音频判断和最终仲裁使用不同模型。可在运行配置的 providers 中填写 generate、audio_judge 和 arbitration 的实际厂商，manifest.json 会列出已声明的同厂商角色。正式比较多个参评模型时应统一裁判配置。评测会向配置中的外部服务发送音频或转写。
+填写 `configs/run.example.json` 的 `model_id` 和 `versions`，记录被测模型和各评测服务的实际版本。音频判断和最终仲裁使用不同模型。可在运行配置的 providers 中填写 generate、audio_judge 和 arbitration 的实际厂商，manifest.json 会列出已声明的同厂商角色。正式比较多个参评模型时应统一裁判配置。评测会向配置中的外部服务发送音频或转写。
 
 ## 接入被测模型
 
-**使用已有音频。** 将每题的 WAV 放入 `predictions/`，文件名与题号一致，例如 `predictions/Q01.wav`。可通过 `settings.example.json` 的 `generate.audio_dir` 更改目录。支持 PCM 和 float32/float64 WAV。
+**使用已有音频。** 将每题的 WAV 放入 `predictions/`，文件名与题号一致，例如 `predictions/Q01.wav`。可通过 `configs/settings.example.json` 的 `generate.audio_dir` 更改目录。支持 PCM 和 float32/float64 WAV。
 
-**运行时生成音频。** 将 `run.example.json` 的 `generate` 替换成生成程序的命令数组，例如 `["python", "my_generator.py"]`。每道题启动一次程序。程序从标准输入读取一个 UTF-8 JSON 对象。Python 可用 `json.load(sys.stdin.buffer)` 读取：
+**运行时生成音频。** 将 `configs/run.example.json` 的 `generate` 替换成生成程序的命令数组，例如 `["python", "my_generator.py"]`。每道题启动一次程序。程序从标准输入读取一个 UTF-8 JSON 对象。Python 可用 `json.load(sys.stdin.buffer)` 读取：
 
 ```json
 {
@@ -66,8 +93,8 @@ set "OPENAI_API_KEY=你的 OpenAI API 密钥"
 简易版只检查声音事件有无。复杂版按题额外检查位置和次数，哭声只检查有无和题目要求的位置。两种模式采用相同的韵律检查。
 
 ```cmd
-python -m paraling_bench.cli run --dataset data/questions.jsonl --specs data/checks.json --config run.example.json --output runs/simple --mode simple
-python -m paraling_bench.cli run --dataset data/questions.jsonl --specs data/checks.json --config run.example.json --output runs/complex --mode complex
+python -m paraling_bench.cli run --dataset data/questions.jsonl --specs data/checks.json --config configs/run.example.json --output runs/simple --mode simple
+python -m paraling_bench.cli run --dataset data/questions.jsonl --specs data/checks.json --config configs/run.example.json --output runs/complex --mode complex
 ```
 
 默认运行全部 50 题。仅运行指定题号时，加 `--ids Q01,Q21`。新评测使用新目录。恢复同一运行时，使用原命令并加上 `--resume`。
@@ -94,7 +121,7 @@ python -m paraling_bench.cli score --dataset data/questions.jsonl --specs data/c
 
 ## 校准结果
 
-以下为各判定方法在校准样本上的结果。离线达标线为正确率 ≥80%。表中同时给出正确数和可评分样本数。正式评测使用的阈值与开关见 `settings.example.json`，实际证据路由见 `src/paraling_bench/evidence.py`。
+以下为各判定方法在校准样本上的结果。离线达标线为正确率 ≥80%。表中同时给出正确数和可评分样本数。正式评测使用的阈值与开关见 `configs/settings.example.json`，实际证据路由见 `src/paraling_bench/evidence.py`。
 
 ### DuplexJev
 

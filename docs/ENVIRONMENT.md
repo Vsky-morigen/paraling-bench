@@ -16,7 +16,7 @@
 
 安装前后依赖清单及模型文件 SHA256 已保存至本次交付目录 `outputs/main_language_env_20261120`。为满足 Hydra 的依赖约束，OmegaConf 从 2.4.0 调整为 2.3.1；主要模型和音频库版本保留。`pip check` 已通过。FFmpeg 未加入 PATH，但本次 WAV 转写已正常运行，无需为该流程额外安装。
 
-2026-11-24 已接入本地双ASR：SenseVoiceSmall权重位于 D:/bench_models/SenseVoiceSmall，零API本地配置和实测说明见 [LOCAL_ASR.md](LOCAL_ASR.md)。
+2026-11-24 已接入本地双ASR：SenseVoiceSmall权重位于 D:/bench_models/SenseVoiceSmall，零API本地配置和实测说明见 [docs/LOCAL_ASR.md](../docs/LOCAL_ASR.md)。
 
 ## 现在怎么启动
 
@@ -30,7 +30,7 @@ python -m speech_bench.cli main-language validate --dataset data/main_language/q
 
 若终端不允许激活，可直接用 `.\.venv\Scripts\python.exe` 替代 `python`，子进程会沿用同一个解释器。不需要设置 Gemini 密钥。
 
-当前转写与复听拼音仍需 OpenAI 密钥，字符串只用本地 Paraformer 与 SenseVoiceSmall，不再需要 Qwen 地址。已有读法音频可直接运行 `judge`，不会重新生成。新接入被测模型时再填写生成适配命令，见 [MAIN_LANGUAGE.md](MAIN_LANGUAGE.md)。
+当前转写与复听拼音仍需 OpenAI 密钥，字符串只用本地 Paraformer 与 SenseVoiceSmall，不再需要 Qwen 地址。已有读法音频可直接运行 `judge`，不会重新生成。新接入被测模型时再填写生成适配命令，见 [docs/MAIN_LANGUAGE.md](../docs/MAIN_LANGUAGE.md)。
 
 ## D 盘与显存
 

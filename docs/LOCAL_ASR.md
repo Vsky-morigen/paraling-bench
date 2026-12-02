@@ -14,7 +14,7 @@ SenseVoice 权重约936MB，许可证按官方模型许可核对，不能按 Fun
 ## 只运行本地字符串裁判
 
 ```cmd
-.\.venv\Scripts\python.exe -m speech_bench.cli main-language judge --dataset data/main_language/questions.json --run runs/gpt_reading_all01 --config main_language.local_asr.example.json --output runs/local_dual_asr01
+.\.venv\Scripts\python.exe -m speech_bench.cli main-language judge --dataset data/main_language/questions.json --run runs/gpt_reading_all01 --config configs/main_language.local_asr.example.json --output runs/local_dual_asr01
 ```
 
 此配置禁用拼音组，不需要 OpenAI 密钥，不重新生成音频，也不调用GPT仲裁。只转写具备当前评分条件的64题字符串音频；6题英文发音仍未就绪。原目录共98道题，结果中禁用的拼音题标 `mode_disabled`，所以全读法覆盖率不能当作64题子集的覆盖率。
@@ -23,6 +23,6 @@ SenseVoice 权重约936MB，许可证按官方模型许可核对，不能按 Fun
 
 ## 正常全量配置
 
-`main_language.example.json` 和 `main_language.gpt_all.example.json` 也已切换字符串公共路径：`spoken_primary=sense`、`spoken_arbitration=false`。拼音仍用原GPT双路及复听，工具/问答的被测模型推理也仍按原配置调用GPT。完整227题并非零API；纯本地验证必须使用上面的 `main_language.local_asr.example.json`。
+`configs/main_language.example.json` 和 `configs/main_language.gpt_all.example.json` 也已切换字符串公共路径：`spoken_primary=sense`、`spoken_arbitration=false`。拼音仍用原GPT双路及复听，工具/问答的被测模型推理也仍按原配置调用GPT。完整227题并非零API；纯本地验证必须使用上面的 `configs/main_language.local_asr.example.json`。
 
 当前题库和比较算法不变，先前定位器问题、候选读法漏收及双路共错风险也没有因此消失。本轮只验证本地转写接入与运行，不宣称准确率已校准。不覆盖旧评分目录。更换模型后应另建结果目录，并复核正确、错读和边界样本。

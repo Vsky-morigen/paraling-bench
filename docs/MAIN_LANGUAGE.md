@@ -1,6 +1,6 @@
 # 主语言评测
 
-2026-11-24 更新：字符串读法默认改为本地 SenseVoiceSmall＋Paraformer，冲突保留未知、不自动调用GPT。拼音暂用原GPT方案。纯本地验证命令、适用范围及权重位置见 [LOCAL_ASR.md](LOCAL_ASR.md)。下文旧GPT字符串配置属于上一轮历史说明，以本段和当前JSON配置为准。
+2026-11-24 更新：字符串读法默认改为本地 SenseVoiceSmall＋Paraformer，冲突保留未知、不自动调用GPT。拼音暂用原GPT方案。纯本地验证命令、适用范围及权重位置见 [docs/LOCAL_ASR.md](../docs/LOCAL_ASR.md)。下文旧GPT字符串配置属于上一轮历史说明，以本段和当前JSON配置为准。
 
 ## 一条命令连续运行
 
@@ -14,7 +14,7 @@ run_main_language_all.cmd
 
 ## 主语言全量评测：227题
 
-当前 GPT 全量配置为 `main_language.gpt_all.example.json`：读法98题复用 `runs/gpt_reading_all01` 已有输出（逐题核对模型、原输入及音频校验值），工具30题和问答99题听音频后重新作答。工具输出调用JSON，按工具名、参数和次数匹配，不实际操作设备；此版通过题目给出的工具JSON约束文本输出，不宣称测试原生工具API执行成功率。问答严格返回单个大写 A—D。三模块分别报告准确率和覆盖率，不合成总分。
+当前 GPT 全量配置为 `configs/main_language.gpt_all.example.json`：读法98题复用 `runs/gpt_reading_all01` 已有输出（逐题核对模型、原输入及音频校验值），工具30题和问答99题听音频后重新作答。工具输出调用JSON，按工具名、参数和次数匹配，不实际操作设备；此版通过题目给出的工具JSON约束文本输出，不宣称测试原生工具API执行成功率。问答严格返回单个大写 A—D。三模块分别报告准确率和覆盖率，不合成总分。
 
 第一步，在已配置密钥的 CMD 中生成129份问题输入音频；只朗读题干，不给合成模型答案、选项或标准调用：
 
@@ -27,7 +27,7 @@ run_main_language_all.cmd
 第二步，全量运行并评分（同样会调用付费API）：
 
 ```cmd
-.\.venv\Scripts\python.exe -m speech_bench.cli main-language evaluate --dataset data/main_language/questions.json --config main_language.gpt_all.example.json --output runs/gpt_main_all01
+.\.venv\Scripts\python.exe -m speech_bench.cli main-language evaluate --dataset data/main_language/questions.json --config configs/main_language.gpt_all.example.json --output runs/gpt_main_all01
 ```
 
 输出目录必须是新的。原来的读法目录不改动，已生成的98题音频经验证后复制进本次预测目录，不重新生成；复用来源会保存到逐题响应。工具和问答只接收问题音频、允许的选项或工具定义及上下文，不接收题干转写、答案、来源和审核记录。全量结果在 `runs/gpt_main_all01/judging/scores/summary.json`，逐题预测在 `predictions`，读法转写和复听证据在 `judging`。相同音频和裁判配置的转写缓存继续复用。
@@ -35,8 +35,8 @@ run_main_language_all.cmd
 也可把第二步拆开，先保存所有预测，再单独运行裁判或离线汇总：
 
 ```cmd
-.\.venv\Scripts\python.exe -m speech_bench.cli main-language run --dataset data/main_language/questions.json --config main_language.gpt_all.example.json --output runs/gpt_main_predictions01
-.\.venv\Scripts\python.exe -m speech_bench.cli main-language judge --dataset data/main_language/questions.json --config main_language.gpt_all.example.json --run runs/gpt_main_predictions01 --output runs/gpt_main_judged01
+.\.venv\Scripts\python.exe -m speech_bench.cli main-language run --dataset data/main_language/questions.json --config configs/main_language.gpt_all.example.json --output runs/gpt_main_predictions01
+.\.venv\Scripts\python.exe -m speech_bench.cli main-language judge --dataset data/main_language/questions.json --config configs/main_language.gpt_all.example.json --run runs/gpt_main_predictions01 --output runs/gpt_main_judged01
 ```
 
 运行中断的 `run` 可用原命令加 `--resume`，但已有调用失败记录仍保留，不会静默重试。题干、配置或音频变化会拒绝续跑。读法9题的未就绪金标和工具提醒内容的语义等价复核仍按既有规则保留未知/待复核；它们参与覆盖率统计，不计为模型答错。副语言表达仍是独立入口；副语言理解尚未定义，不生成占位分数。
@@ -46,7 +46,7 @@ run_main_language_all.cmd
 对当前已经生成完成的新版98题运行裁判，不重新生成音频：
 
 ```cmd
-.\.venv\Scripts\python.exe -m speech_bench.cli main-language judge --dataset data/main_language/questions.json --run runs/gpt_reading_all01 --config main_language.example.json --output runs/gpt_reading_judged_gpt01
+.\.venv\Scripts\python.exe -m speech_bench.cli main-language judge --dataset data/main_language/questions.json --run runs/gpt_reading_all01 --config configs/main_language.example.json --output runs/gpt_reading_judged_gpt01
 ```
 
 在已设置 `OPENAI_API_KEY` 的同一个 CMD 中执行。此命令会产生转写与复听费用，结果目录必须是新的。音频抽查与裁判校准是不同步骤，首次应核对少量拼音、时间和符号题的实际转写及判定，保留已知错读校准样例。
@@ -61,7 +61,7 @@ run_main_language_all.cmd
 在已设置 OpenAI 密钥的 CMD 中运行：
 
 ```cmd
-.\.venv\Scripts\python.exe -m speech_bench.retry_reading --dataset data/main_language/questions.json --previous-dataset data/main_language/questions.before-reading-v1.1.json --config main_language.gpt_reading.example.json --run runs/gpt_reading_all01 --ids "R047,R048,R049,R050,R051"
+.\.venv\Scripts\python.exe -m speech_bench.retry_reading --dataset data/main_language/questions.json --previous-dataset data/main_language/questions.before-reading-v1.1.json --config configs/main_language.gpt_reading.example.json --run runs/gpt_reading_all01 --ids "R047,R048,R049,R050,R051"
 ```
 
 `--previous-dataset` 显式指定旧版本，允许替换题干已变的成功预测。程序核对配置及输入变化，只为这5题生成新音频；成功后替换原 `<题号>/output.wav`，其余93题不重生成。原文件和记录备份在 `retry_attempts/<本次编号>/previous`，本次生成有独立代码和模型记录。原目录清单更新到新题库版本，并更新两道时间题的允许答案绑定；不会沿用旧裁判结论。再次执行会跳过已经对应新题干的成功题。
@@ -77,7 +77,7 @@ run_main_language_all.cmd
 ### 补生成失败题，音频仍放原目录
 
 ```cmd
-.\.venv\Scripts\python.exe -m speech_bench.retry_reading --dataset data/main_language/questions.before-reading-v1.1.json --config main_language.gpt_reading.example.json --run runs/gpt_reading_all01 --ids "R011,R019,R020,R033,R039,R056,R062,R069,R073,R077,R079,R099"
+.\.venv\Scripts\python.exe -m speech_bench.retry_reading --dataset data/main_language/questions.before-reading-v1.1.json --config configs/main_language.gpt_reading.example.json --run runs/gpt_reading_all01 --ids "R011,R019,R020,R033,R039,R056,R062,R069,R073,R077,R079,R099"
 ```
 
 仅重试指定题中仍失败或缺失的读法题，成功题自动跳过。数据和模型配置须与原运行一致；成功音频保存到原 `<题号>/output.wav`，更新原目录逐题预测及汇总。原失败记录、重试的独立代码和模型信息保存在 `retry_attempts`。若仍有失败，命令末尾列出 `remaining_failed_ids`，可再次运行重试。该命令会调用生成 API，不调用裁判；不要同时在同一运行目录启动多个生成或补生成进程。重试后的指标代表补生成版本，与首次单次调用结果不等价；首次失败记录和汇总均有备份。旧 `--resume` 仍不会重试已有失败。
@@ -86,12 +86,12 @@ GPT 返回的标准 44 字节 PCM16 WAV 若同时使用两个 `0xFFFFFFFF` 流�
 
 生成失败会记录 `call_failed`，并在 `prediction.json` 与 `response.json` 保存安全的错误字段：`missing_api_key` 表示运行终端未设置密钥；HTTP 401 通常为认证问题，429 查看 `api_code` 区分额度与限流，400/404 查看 `api_code`、`api_param` 定位模型或参数问题。不会保存完整 API 错误正文或密钥。旧版只记录 `RuntimeError` 的失败无法还原，需要在原终端重新诊断；可在 CMD 用 `.\.venv\Scripts\python.exe -m speech_bench.gpt_generation < runs/gpt_reading_try01/R001/model_input.json` 重试单题并直接查看安全结果。该重试在密钥有效时可能产生费用。正式重新运行使用新输出目录，失败记录不会被 `--resume` 自动重试。
 
-已提供 `main_language.gpt_reading.example.json`，直接调用 `gpt-audio-1.5` 生成 WAV，音色 `alloy`；使用现有 `.venv`，不需额外 SDK。需设置 `OPENAI_API_KEY`，该操作会产生 API 费用。此配置只支持读法，不生成工具或问答的输入音频，不调用任何裁判。
+已提供 `configs/main_language.gpt_reading.example.json`，直接调用 `gpt-audio-1.5` 生成 WAV，音色 `alloy`；使用现有 `.venv`，不需额外 SDK。需设置 `OPENAI_API_KEY`，该操作会产生 API 费用。此配置只支持读法，不生成工具或问答的输入音频，不调用任何裁判。
 
 ```powershell
 cd C:\Users\Vsky\Desktop\bench\code
 $env:OPENAI_API_KEY="你的密钥"
-.\.venv\Scripts\python.exe -m speech_bench.cli main-language run --dataset data/main_language/questions.json --config main_language.gpt_reading.example.json --output runs/gpt_reading_smoke_001 --ids "R001,R061"
+.\.venv\Scripts\python.exe -m speech_bench.cli main-language run --dataset data/main_language/questions.json --config configs/main_language.gpt_reading.example.json --output runs/gpt_reading_smoke_001 --ids "R001,R061"
 ```
 
 全部 98 道读法题：
@@ -99,7 +99,7 @@ $env:OPENAI_API_KEY="你的密钥"
 ```powershell
 $ids = ((Get-Content data/main_language/questions.json -Raw -Encoding UTF8 | ConvertFrom-Json | Where-Object { $_.module -eq "读法" }).id) -join ','
 $run = "runs/gpt_reading_$(Get-Date -Format yyyyMMdd_HHmmss)"
-.\.venv\Scripts\python.exe -m speech_bench.cli main-language run --dataset data/main_language/questions.json --config main_language.gpt_reading.example.json --output $run --ids $ids
+.\.venv\Scripts\python.exe -m speech_bench.cli main-language run --dataset data/main_language/questions.json --config configs/main_language.gpt_reading.example.json --output $run --ids $ids
 ```
 
 正式音频保存在本次输出目录的 `<题号>/output.wav`，同时保存输入、响应元信息、预测及校验值。没有裁判时读法分数为空是正常现象。保留 `$run` 和 `$ids`，原命令加 `--resume` 可继续未保存结果的题，不重做已有结果（失败记录也保留）。`generated_audio/gpt_reading` 为适配器原始音频副本。此 GPT 模型同时出现在后续裁判配置中，作为正式对比实验时需注明模型重用。
@@ -130,21 +130,21 @@ $env:OPENAI_API_KEY="你的密钥"
 
 编辑两个配置文件：
 
-- `main_language.example.json`：填写被测模型版本、三个任务的适配命令及输入音频目录。
-- `main_language.transcription.example.json`：`primary`、`gpt`、`arbitrator` 都使用 GPT，`para` 使用本地 Paraformer。若修改版本，两个配置文件的模型标识须同步。
+- `configs/main_language.example.json`：填写被测模型版本、三个任务的适配命令及输入音频目录。
+- `configs/main_language.transcription.example.json`：`primary`、`gpt`、`arbitrator` 都使用 GPT，`para` 使用本地 Paraformer。若修改版本，两个配置文件的模型标识须同步。
 
-当前不需要 Qwen 服务，不需要新增本地模型或 GPU 环境。Paraformer 在 CPU 本地运行，同批音频只初始化一次，`model_path` 指定已下载目录。设置 OpenAI 密钥即可调用 GPT。实际环境见 [ENVIRONMENT.md](ENVIRONMENT.md)。
+当前不需要 Qwen 服务，不需要新增本地模型或 GPU 环境。Paraformer 在 CPU 本地运行，同批音频只初始化一次，`model_path` 指定已下载目录。设置 OpenAI 密钥即可调用 GPT。实际环境见 [docs/ENVIRONMENT.md](../docs/ENVIRONMENT.md)。
 
 一键生成、裁判、评分：
 
 ```cmd
-python -m speech_bench.cli main-language evaluate --dataset data/main_language/questions.json --config main_language.example.json --output runs/main_auto --ids R001,R061
+python -m speech_bench.cli main-language evaluate --dataset data/main_language/questions.json --config configs/main_language.example.json --output runs/main_auto --ids R001,R061
 ```
 
 对已有预测只运行裁判（不会重新调用被测模型）：
 
 ```cmd
-python -m speech_bench.cli main-language judge --dataset data/main_language/questions.json --run runs/main_first --config main_language.example.json --output runs/main_judged
+python -m speech_bench.cli main-language judge --dataset data/main_language/questions.json --run runs/main_first --config configs/main_language.example.json --output runs/main_judged
 ```
 
 先用两题检查生成、拼音与 ASR 两条路径，再去掉 `--ids` 运行全部题。工具和问答还需准备问题音频，见下文。
@@ -174,7 +174,7 @@ python -m speech_bench.cli main-language score --dataset data/main_language/ques
 ```cmd
 python -m speech_bench.cli list
 python -m speech_bench.cli main-language validate --dataset data/main_language/questions.json
-python -m speech_bench.cli expression run --dataset data/questions.jsonl --specs data/checks.json --config run.example.json --output runs/expression_new --mode complex
+python -m speech_bench.cli expression run --dataset data/questions.jsonl --specs data/checks.json --config configs/run.example.json --output runs/expression_new --mode complex
 ```
 
 ## 题库和输入音频
@@ -191,7 +191,7 @@ python -m speech_bench.cli main-language prepare --workbook "修订后的题库.
 
 ## 被测模型适配程序
 
-复制 `main_language.example.json`，填写模型版本及适配程序命令。沿用现有JSON标准输入／输出协议，每题启动一次程序；命令与返回的相对音频路径以执行时工程目录为准。日志写标准错误，标准输出只写一个JSON对象。密钥通过环境变量读取，不写入配置或输出。配置与响应会存入运行记录。
+复制 `configs/main_language.example.json`，填写模型版本及适配程序命令。沿用现有JSON标准输入／输出协议，每题启动一次程序；命令与返回的相对音频路径以执行时工程目录为准。日志写标准错误，标准输出只写一个JSON对象。密钥通过环境变量读取，不写入配置或输出。配置与响应会存入运行记录。
 
 程序接收公共字段 `id`、`task`、`parameters`，加上：
 
@@ -204,7 +204,7 @@ python -m speech_bench.cli main-language prepare --workbook "修订后的题库.
 拒答统一返回 `{"status":"refused"}`。适配接口本身与厂商无关，当前已提供 `gpt_tasks` 支持三类任务，其他模型可替换命令接入。主语言的日期按题库给定的2026-11-18参考时间，不使用运行当日日期。
 
 ```cmd
-python -m speech_bench.cli main-language run --dataset data/main_language/questions.json --config main_language.example.json --output runs/main_first --ids R001,T001,Q001
+python -m speech_bench.cli main-language run --dataset data/main_language/questions.json --config configs/main_language.example.json --output runs/main_first --ids R001,T001,Q001
 ```
 
 省略 `--ids` 运行全部题。新实验使用新目录；原命令加 `--resume` 继续尚未保存结果的题。已有失败记录也会保留，需要重试时新建运行。续跑必须匹配题库、配置、输入音频及代码校验值。

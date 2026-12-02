@@ -25,7 +25,7 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "primary"
       ]
     },
@@ -35,7 +35,7 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "gpt"
       ]
     },
@@ -45,7 +45,7 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "para"
       ]
     },
@@ -55,7 +55,7 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "arbitrator"
       ]
     },
@@ -65,7 +65,7 @@
         "python",
         "-m",
         "speech_bench.transcription_adapters",
-        "main_language.transcription.example.json",
+        "configs/main_language.transcription.example.json",
         "sense"
       ]
     }
